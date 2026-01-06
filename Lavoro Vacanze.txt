@@ -1,0 +1,302 @@
+CAPITOLO 1 – PHP
+1. Numero maggiore di 10
+<?php
+$numero = 12;
+
+if ($numero > 10) {
+    echo "Il numero è maggiore di 10";
+}
+?>
+--------------------------------------
+2. Maggiorenne / minorenne
+<?php
+$eta = 16;
+
+if ($eta >= 18) {
+    echo "Maggiorenne";
+} else {
+    echo "Minorenne";
+}
+?>
+--------------------------------------
+3. Voto
+<?php
+$voto = 7;
+
+if ($voto >= 6) {
+    echo "Promosso";
+} else {
+    echo "Bocciato";
+}
+?>
+--------------------------------------
+4. Numero positivo o negativo
+<?php
+$numero = -5;
+
+if ($numero >= 0) {
+    echo "Positivo";
+} else {
+    echo "Negativo";
+}
+?>
+--------------------------------------
+5. Pari o dispari
+<?php
+$numero = 4;
+
+if ($numero % 2 == 0) {
+    echo "Pari";
+} else {
+    echo "Dispari";
+}
+?>
+--------------------------------------
+6. Numero maggiore tra due
+<?php
+$a = 10;
+$b = 7;
+
+if ($a > $b) {
+    echo $a;
+} else {
+    echo $b;
+}
+?>
+--------------------------------------
+7. Anno bisestile 
+<?php
+$anno = 2024;
+
+if ($anno % 4 == 0) {
+    echo "Bisestile";
+} else {
+    echo "Non bisestile";
+}
+?>
+--------------------------------------
+8. Controllo password
+<?php
+$password = "ciao";
+$input = "ciao";
+
+if ($password == $input) {
+    echo "Password corretta";
+} else {
+    echo "Password errata";
+}
+?>
+--------------------------------------
+[2] Cicli for e while
+
+1. While da 1 a 5
+$i = 1;
+while ($i <= 5) {
+    echo $i;
+    $i++;
+}
+--------------------------------------
+2. While da 0 a 10
+$i = 0;
+while ($i <= 10) {
+    echo $i;
+    $i++;
+}
+--------------------------------------
+3. Pari da 0 a 20
+$i = 0;
+while ($i <= 20) {
+    if ($i % 2 == 0) echo $i;
+    $i++;
+}
+--------------------------------------
+4. For da 1 a 10
+for ($i = 1; $i <= 10; $i++) {
+    echo $i;
+}
+--------------------------------------
+5. Dispari da 1 a 20
+for ($i = 1; $i <= 20; $i += 2) {
+    echo $i;
+}
+--------------------------------------
+6. Tabellina del 5
+for ($i = 1; $i <= 10; $i++) {
+    echo 5 * $i;
+}
+--------------------------------------
+7. Tabellina del 3 (while)
+$i = 1;
+while ($i <= 10) {
+    echo 3 * $i;
+    $i++;
+}
+--------------------------------------
+8. Frase 10 volte
+for ($i = 0; $i < 10; $i++) {
+    echo "Ciao<br>";
+}
+
+--------------------------------------
+[3] Array
+
+1.
+$numeri = [3, 6, 5, 8, 9, 7];
+$studente = [
+    "nome" => "Marco",
+    "eta" => 16,
+    "classe" => "2B",
+    "citta" => "Roma"
+];
+--------------------------------------
+1–2. Indici
+echo $numeri[0];
+echo $numeri[4];
+--------------------------------------
+3. For
+for ($i = 0; $i < count($numeri); $i++) {
+    echo $numeri[$i];
+}
+--------------------------------------
+4. While
+$i = 0;
+while ($i < count($numeri)) {
+    echo $numeri[$i];
+    $i++;
+}
+--------------------------------------
+5. Somma
+$somma = 0;
+for ($i = 0; $i < count($numeri); $i++) {
+    $somma += $numeri[$i];
+}
+echo $somma;
+--------------------------------------
+6. Modifica indice 2
+$numeri[2] = 20;
+--------------------------------------
+7. Unset
+unset($numeri[1]);
+print_r($numeri);
+--------------------------------------
+8–9. Array associativo
+echo $studente["nome"];
+$studente["classe"] = "2C";
+--------------------------------------
+10. For + chiavi
+$chiavi = array_keys($studente);
+for ($i = 0; $i < count($chiavi); $i++) {
+    echo $studente[$chiavi[$i]];
+}
+--------------------------------------
+[4] Foreach
+1. Tutti i valori
+foreach ($numeri as $n) {
+    echo $n;
+}
+--------------------------------------
+2. > 6
+foreach ($numeri as $n) {
+    if ($n > 6) echo $n;
+}
+--------------------------------------
+3. Somma
+$somma = 0;
+foreach ($numeri as $n) {
+    $somma += $n;
+}
+echo $somma;
+--------------------------------------
+4. Pari
+$conta = 0;
+foreach ($numeri as $n) {
+    if ($n % 2 == 0) $conta++;
+}
+echo $conta;
+--------------------------------------
+5. Lista HTML
+echo "<ul>";
+foreach ($numeri as $n) {
+    echo "<li>$n</li>";
+}
+echo "</ul>";
+--------------------------------------
+6–10. Studente
+echo $studente["nome"];
+echo $studente["nome"] . " (" . $studente["classe"] . ") vive a " . $studente["citta"];
+
+foreach ($studente as $k => $v) {
+    echo "$k: $v<br>";
+}
+--------------------------------------
+CAPITOLO 2 – DATABASE MySQL
+
+INSERT / UPDATE / DELETE
+
+INSERT INTO studenti (nome, cognome, anno_nascita)
+VALUES ('Marco', 'Rossi', 2009);
+
+UPDATE studenti
+SET anno_nascita = 2008
+WHERE id = 1;
+
+DELETE FROM studenti
+WHERE id = 5;
+--------------------------------------
+SELECT
+
+SELECT * FROM studenti;
+SELECT nome, cognome FROM studenti;
+SELECT * FROM studenti WHERE anno_nascita > 2008;
+SELECT * FROM studenti WHERE cognome = 'Rossi';
+SELECT * FROM studenti WHERE nome <> 'Marco';
+--------------------------------------
+ORDER BY / LIMIT
+
+SELECT * FROM studenti ORDER BY cognome;
+SELECT * FROM studenti ORDER BY anno_nascita DESC;
+SELECT * FROM studenti ORDER BY cognome, nome;
+SELECT * FROM studenti LIMIT 5;
+SELECT * FROM studenti ORDER BY id DESC LIMIT 3;
+//ASC = crescente
+DESC = decrescente
+Se non specifichi nulla → ASC//
+--------------------------------------
+FOREIGN KEY e JOIN
+Cos’è una FK
+
+Una foreign key collega una tabella a un’altra usando la primary key.
+--------------------------------------
+Join naturale
+
+SELECT *
+FROM studenti, voti
+WHERE studenti.id = voti.id_studente;
+--------------------------------------
+INNER JOIN
+
+SELECT *
+FROM studenti s
+INNER JOIN voti v ON s.id = v.id_studente;
+--------------------------------------
+LEFT JOIN
+
+SELECT *
+FROM studenti s
+LEFT JOIN voti v ON s.id = v.id_studente;
+--------------------------------------
+JOIN multipla
+
+SELECT s.nome, m.nome, v.voto
+FROM studenti s
+INNER JOIN voti v ON s.id = v.id_studente
+INNER JOIN materie m ON v.id_materia = m.id;
+//Dato orfano
+
+Un record che non ha corrispondenza nella tabella collegata.//
+--------------------------------------
+LIMIT avanzato
+
+SELECT * FROM studenti LIMIT 5 OFFSET 5;
+SELECT * FROM studenti LIMIT 5, 5;
+
